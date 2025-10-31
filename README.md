@@ -1,5 +1,6 @@
 # 🎬 Movies REST API
 
+![Node.js CI](https://github.com/AndrewTeleco/movies-rest-api/actions/workflows/nodejs-tests.yml/badge.svg)
 ![Node.js](https://img.shields.io/badge/Node.js-20+-green)
 ![Express](https://img.shields.io/badge/Express-4+-blue)
 ![MySQL](https://img.shields.io/badge/MySQL-8+-orange)
