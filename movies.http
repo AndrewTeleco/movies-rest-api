@@ -1,0 +1,70 @@
+### Recuperar todas las películas (movies)
+GET http://localhost:1234/movies
+
+### Recuperar una película por id
+GET http://localhost:1234/movies/49d16fdb-b5b8-11f0-b4b4-a029197b9d37
+
+### Recuperar todas las películas de un mismo género
+GET http://localhost:1234/movies?genre=action
+
+### Intentar recuperar una película que no existe en el servidor
+GET http://localhost:1234/movies/id-no-exist
+
+### Crear una película con POST
+POST http://localhost:1234/movies
+Content-Type: application/json
+
+{
+  "title": "The Godfather",
+  "year": 1970,
+  "director": "Francis Ford Coppola",
+  "duration": 177,
+  "poster": "https://img.fruugo.com/product/4/49/14441494_max.jpg",
+  "genre": [
+    "Crime",
+    "Drama"
+  ],
+  "rate": 9.5
+}
+
+### Crear otra película con POST
+POST http://localhost:1234/movies
+Content-Type: application/json
+
+{
+  "title": "Back To The Future",
+  "year": 1985,
+  "director": "Robert Zemeckis",
+  "duration": 116,
+  "poster": "https://en.wikipedia.org/wiki/Back_to_the_Future#/media/File:Back_to_the_Future.jpg",
+  "genre": [
+    "Sci-Fi",
+    "Adventure",
+    "Comedy"
+  ],
+  "rate": 9.9
+}
+
+### Crear una película con datos incorrectos para el esquema de validación
+POST http://localhost:1234/movies
+Content-Type: application/json
+
+{
+  "title": "Que peli más horrible agssgsgsgs",
+  "year": 1,
+  "poster": "wachuwachu",
+  "genre": ["Sport"]
+}
+
+### Borrar una película por id
+DELETE http://localhost:1234/movies/49bd6262-b65a-11f0-b4b4-a029197b9d37
+
+### Actualizar parte de una película con PATCH
+PATCH http://localhost:1234/movies/49d16fdb-b5b8-11f0-b4b4-a029197b9d37
+Content-Type: application/json
+
+{
+  "year": 1997,
+  "duration": 195,
+  "genre": ["Drama", "Romance"]
+}
